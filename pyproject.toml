@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exact-partition-kv"
+version = "0.2.0"
+description = "Exact-partition dyadic carry-tree KV caches, RoPE-commuting 15x E8 lattice zero-dequant LUT attention, and certified large-vocabulary softmax & lossless speculative decoding."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jouni Helminen" }]
+keywords = [
+    "kv-cache",
+    "long-context",
+    "rope",
+    "e8-lattice",
+    "exact-partition",
+    "speculative-decoding",
+    "softmax",
+    "transformers",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+hf = ["torch>=2.1", "transformers>=4.40"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["exact_partition_kv*"]
+
+[tool.setuptools.package-data]
+exact_partition_kv = ["_csrc/*.c", "_csrc/*.m"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
